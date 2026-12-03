@@ -23,13 +23,18 @@ FROM base
 
 LABEL maintainer="Egor Tensin <egor@tensin.name>"
 
-RUN runtime_deps='json-c libgit2 libsodium sqlite tini' && \
+# sqlite-dev, because the "sqlite" package only provides the sqlite binary, not
+# the shared library.
+RUN runtime_deps='json-c libgit2 libsodium sqlite-dev tini' && \
     apk add -q --no-cache $runtime_deps
 
 COPY --from=builder ["/app/build/release/install", "/app"]
 
 ENV PATH="/app/bin:${PATH}"
 WORKDIR "/app/bin"
+
+# Check for runtime linkage errors:
+RUN ["cimple-server", "--help"]
 
 ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["cimple-server"]
