@@ -137,7 +137,12 @@ jobs:
       - name: Make flame graphs
         run: |
           # sudo is required for kernel symbol resolution, at least.
-          sudo DEBUGINFOD_URLS='https://debuginfod.ubuntu.com' make debug/flame_graphs
+          sudo DEBUGINFOD_URLS='https://debuginfod.elfutils.org' make debug/flame_graphs
+          # ^^^ The "official" debuginfod.ubuntu.com URL become very noticeably
+          # slower at some point, which lead to `perf record` timing out every
+          # time (at the time of writing, the timeout is 30 seconds). This can
+          # be diagnosed by running `perf record` w/ the --verbose flag. The
+          # elfutils.org URL I found on the Arch Linux wiki page.
       - name: Upload flame graphs
         uses: actions/upload-artifact@v7
         with:

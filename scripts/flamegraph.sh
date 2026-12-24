@@ -48,6 +48,8 @@ cleanup() {
 }
 
 make_graph() {
+	# If the wait below times out, the likely culprit is the debuginfod
+	# servers. Can be diagnosed by running `perf record` w/ --verbose.
 	wait "$record_pid" || true
 	perf script -i "$output_dir/perf.data" > "$output_dir/perf.out"
 	"$script_dir/FlameGraph/stackcollapse-perf.pl" \
