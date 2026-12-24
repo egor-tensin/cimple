@@ -108,7 +108,7 @@ main() {
 	perf record \
 		-o "$output_dir/perf.data" \
 		--freq=99 \
-		--call-graph dwarf,65528 \
+		--call-graph=dwarf,65528 \
 		--pid="$pids" \
 		${DEBUGINFOD_URLS:+--debuginfod} \
 		--no-inherit &
