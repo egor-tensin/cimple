@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS base
+FROM alpine:3.25 AS base
 
 FROM base AS builder
 
