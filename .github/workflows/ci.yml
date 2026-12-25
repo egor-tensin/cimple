@@ -21,6 +21,14 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@v0.9.2
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+      - name: Run black
+        uses: psf/black@stable
       - name: Set up clang-format
         uses: egor-tensin/setup-clang@v2
         with:
@@ -30,14 +38,6 @@ jobs:
         uses: egor-tensin/clang-format@v1
         with:
           version: 22
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.x'
-      - name: Run black
-        uses: psf/black@stable
-      - name: Run zizmor
-        uses: zizmorcore/zizmor-action@v0.9.2
 
   build:
     strategy:
